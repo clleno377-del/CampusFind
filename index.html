@@ -1,9 +1,358 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>CampusFind | Campus Lost and Found Portal</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body>
-<a class="skip-link" href="#home">Skip to content</a><header><nav class="navbar"><a class="logo" href="#home">CampusFind</a><ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#lost">Lost Items</a></li><li><a href="#found">Found Items</a></li><li><a href="#report">Report Item</a></li></ul></nav></header>
-<main><section id="home" class="hero"><div class="hero-content"><h1>Lost Something on Campus?</h1><p>Don't worry! CampusFind helps students report missing belongings and locate items found around the university.</p><div class="hero-buttons"><a href="#lost" class="btn">Browse Lost Items</a><a href="#report" class="btn secondary">Report an Item</a></div></div></section>
-<section class="search-section"><h2>Find Your Belongings</h2><p>Browse reports of lost and found items.</p><div class="search-box"><label for="item-search">Search for an item</label><input type="search" id="item-search" placeholder="Example: Wallet, Phone, ID Card"><button type="button" id="search-button">Search</button></div><p class="filter-note">Search checks item names, descriptions, and locations.</p></section>
-<section id="lost" class="items-section"><h2>Recently Lost Items</h2><div class="items-container" id="lost-list"></div><p id="lost-empty" class="empty" hidden>No lost items match your search.</p><div class="see-more-area"><button class="see-more" id="more-lost" type="button" hidden>See More Lost Items ↓</button></div></section>
-<section id="found" class="items-section found-section"><h2>Recently Found Items</h2><div class="items-container" id="found-list"></div><p id="found-empty" class="empty" hidden>No found items match your search.</p><div class="see-more-area"><button class="see-more" id="more-found" type="button" hidden>See More Found Items ↓</button></div></section>
-<section id="report" class="report-section"><h2>Report an Item</h2><p>Fill out the form below to report a lost or found item.</p><form class="report-form" id="report-form"><label for="name">Full Name</label><input type="text" id="name" name="name" placeholder="Enter your full name" required maxlength="80"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="Enter your email" required><p class="privacy-hint">Your name and email remain private in this browser-only version and are not displayed on item cards.</p><label for="type">Report Type</label><select id="type" name="type" required><option value="">Select Report Type</option><option value="lost">Lost Item</option><option value="found">Found Item</option></select><label for="item">Item Name</label><input type="text" id="item" name="item" placeholder="Example: Black Wallet" required maxlength="80"><label for="location">Location</label><input type="text" id="location" name="location" placeholder="Where was the item lost or found?" required maxlength="100"><label for="date">Date</label><input type="date" id="date" name="date" required><label for="description">Description</label><textarea id="description" name="description" rows="5" placeholder="Describe the item..." required minlength="10" maxlength="500"></textarea><label for="photo">Upload Item Image <span class="optional">(Optional)</span></label><input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"><p class="photo-help">JPG, PNG or WebP, up to 4 MB. Avoid photos showing personal ID numbers.</p><div class="preview-row" id="preview-row" hidden><img id="preview" alt="Selected item preview"><button id="remove-photo" type="button">Remove Image</button></div><button type="submit" id="submit" class="submit-btn">Submit Report</button><p class="form-message" id="form-message" role="status" aria-live="polite"></p></form></section></main>
-<dialog id="item-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><span id="detail-status" class="status"></span><button id="close-dialog" class="close-dialog" type="button" aria-label="Close item details">✕</button></div><div id="detail-picture" class="detail-picture"></div><h2 id="detail-title"></h2><p class="detail-reference" id="detail-reference"></p><dl class="detail-fields"><div><dt>Report Type</dt><dd id="detail-type"></dd></div><div><dt>Location</dt><dd id="detail-location"></dd></div><div><dt>Date</dt><dd id="detail-date"></dd></div></dl><h3>Full Description</h3><p class="detail-description" id="detail-description"></p><p class="detail-notice">For returns or claims, verify ownership through your campus's official lost-and-found office.</p><button type="button" id="back-to-items" class="submit-btn">Back to Items</button></dialog>
-<footer><h3>CampusFind</h3><p>Helping students reconnect with their belongings.</p><p>&copy; 2026 CampusFind. All Rights Reserved.</p><p class="footer-disclaimer">Browser-only demo: reports are not shared across devices.</p></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost and Found Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">CampusFind</h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home  |</a></li>
+                <li><a href="#lost">Lost Items  |</a></li>
+                <li><a href="#found">Found Items  |</a></li>
+                <li><a href="#report">Report Item  |</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>Lost Something on Campus?</h1>
+
+            <p>
+                Don't worry! CampusFind helps students
+                report missing belongings and locate
+                items found around the university.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#lost" class="btn">Browse Lost Items</a>
+
+                <a href="#report" class="btn secondary">
+                    Report an Item
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+
+        <h2>Find Your Belongings</h2>
+
+        <p>Browse reports of lost and found items.</p>
+
+        <div class="search-box">
+
+            <label for="item-search">Search for an item</label>
+
+            <input
+                type="search"
+                id="item-search"
+                placeholder="Example: Wallet, Phone, ID Card"
+            >
+
+            <button type="button">Search</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOST ITEMS -->
+    <section id="lost" class="items-section">
+
+        <div class="section-header">
+            <h2>Recently Lost Items</h2>
+            <a href="#all-lost" class="btn see-all-btn">See All Lost Items</a>
+        </div>
+
+        <div class="items-container">
+
+            <div class="item-card">
+
+                <div class="item-icon">🎒</div>
+
+                <span class="status lost">Lost</span>
+
+                <h3>Black Backpack</h3>
+
+                <p><strong>Location:</strong> Library</p>
+
+                <p><strong>Date:</strong> December 10, 2026</p>
+
+                <p>
+                    Black backpack containing notebooks
+                    and school supplies.
+                </p>
+
+                <a href="#details-lost-1" class="btn details-btn">See Details</a>
+
+            </div>
+
+
+            <div class="item-card">
+
+                <div class="item-icon">📱</div>
+
+                <span class="status lost">Lost</span>
+
+                <h3>Smartphone</h3>
+
+                <p><strong>Location:</strong> Canteen</p>
+
+                <p><strong>Date:</strong> December 12, 2026</p>
+
+                <p>
+                    Smartphone with a blue protective case.
+                </p>
+
+                <a href="#details-lost-2" class="btn details-btn">See Details</a>
+
+            </div>
+
+
+            <div class="item-card">
+
+                <div class="item-icon">🪪</div>
+
+                <span class="status lost">Lost</span>
+
+                <h3>Student ID</h3>
+
+                <p><strong>Location:</strong> Main Building</p>
+
+                <p><strong>Date:</strong> December 14, 2026</p>
+
+                <p>
+                    Missing university identification card.
+                </p>
+
+                <a href="#details-lost-3" class="btn details-btn">See Details</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOUND ITEMS -->
+    <section id="found" class="items-section found-section">
+
+        <div class="section-header">
+            <h2>Recently Found Items</h2>
+            <a href="#all-found" class="btn see-all-btn">See All Found Items</a>
+        </div>
+
+        <div class="items-container">
+
+            <div class="item-card">
+
+                <div class="item-icon">🔑</div>
+
+                <span class="status found">Found</span>
+
+                <h3>Set of Keys</h3>
+
+                <p><strong>Location:</strong> School Gym</p>
+
+                <p><strong>Date:</strong> December 13, 2026</p>
+
+                <p>
+                    A set of keys attached to a red keychain.
+                </p>
+
+                <a href="#details-found-1" class="btn details-btn">See Details</a>
+
+            </div>
+
+
+            <div class="item-card">
+
+                <div class="item-icon">☂️</div>
+
+                <span class="status found">Found</span>
+
+                <h3>Umbrella</h3>
+
+                <p><strong>Location:</strong> Student Center</p>
+
+                <p><strong>Date:</strong> December 15, 2026</p>
+
+                <p>
+                    A black folding umbrella left near
+                    the entrance.
+                </p>
+
+                <a href="#details-found-2" class="btn details-btn">See Details</a>
+
+            </div>
+
+
+            <div class="item-card">
+
+                <div class="item-icon">📓</div>
+
+                <span class="status found">Found</span>
+
+                <h3>Notebook</h3>
+
+                <p><strong>Location:</strong> Room 203</p>
+
+                <p><strong>Date:</strong> December 16, 2026</p>
+
+                <p>
+                    A blue notebook containing handwritten notes.
+                </p>
+
+                <a href="#details-found-3" class="btn details-btn">See Details</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPORT FORM -->
+    <section id="report" class="report-section">
+
+        <h2>Report an Item</h2>
+
+        <p>
+            Fill out the form below to report a lost
+            or found item.
+        </p>
+
+        <form class="report-form">
+
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="contact-number">Contact Number</label>
+            <input
+                type="tel"
+                id="contact-number"
+                name="contact-number"
+                placeholder="Enter your contact number"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email (optional)"
+            >
+
+
+            <label for="type">Report Type</label>
+            <select id="type" name="type" required>
+
+                <option value="">Select Report Type</option>
+
+                <option value="lost">Lost Item</option>
+
+                <option value="found">Found Item</option>
+
+            </select>
+
+
+            <label for="item">Item Name</label>
+            <input
+                type="text"
+                id="item"
+                name="item"
+                placeholder="Example: Black Wallet"
+                required
+            >
+
+
+            <label for="location">Location</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Where was the item lost or found?"
+                required
+            >
+
+
+            <label for="date">Date</label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                required
+            >
+
+
+            <label for="item-photo">Item Picture</label>
+            <input
+                type="file"
+                id="item-photo"
+                name="item-photo"
+                accept="image/*"
+            >
+
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Describe the item..."
+                required
+            ></textarea>
+
+
+            <button type="submit" class="submit-btn">
+                Submit Report
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>CampusFind</h3>
+
+        <p>
+            Helping students reconnect with their belongings.
+        </p>
+
+        <p>&copy; 2026 CampusFind. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
